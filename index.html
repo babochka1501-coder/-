@@ -1,0 +1,326 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка Портфолио - Финансовый Директор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === ОСНОВНЫЕ СТИЛИ (FINTECH СТИЛЬ) === */
+        :root {
+            --bg-color: #121418; /* Глубокий графитовый background */
+            --card-bg: #1a1d24; /* Чуть светлее для карточек */
+            --text-main: #e0e0e0; /* Светло-серый текст */
+            --text-muted: #a0a0a0; /* Приглушенный текст */
+            --accent: #c9a063; /* Платиновое золото для акцентов */
+            --accent-hover: #e0c08c; /* Светлое золото при наведении */
+            --border: #2a2e37; /* Границы */
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* === КОНТЕЙНЕР ВИЗИТКИ === */
+        .cv-container {
+            max-width: 650px; /* Оптимально для мессенджеров и мобильных */
+            width: 100%;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* === HEADER === */
+        .header {
+            padding: 40px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1d24 0%, #121418 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: #121418;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* === БЛОК: КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ === */
+        .section {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid-competencies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .comp-card {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .comp-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .comp-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .comp-card-header i {
+            font-size: 20px;
+            color: var(--accent);
+            width: 25px;
+            text-align: center;
+        }
+
+        .comp-card-header h3 {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .comp-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* === БЛОК: ОБРАЗОВАНИЕ === */
+        .education-list {
+            list-style: none;
+        }
+
+        .education-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .education-item i {
+            font-size: 18px;
+            color: var(--accent);
+            margin-top: 3px;
+        }
+
+        .education-item p {
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .diploma-honor {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* === FOOTER (КОНТАКТЫ) === */
+        .footer {
+            padding: 20px 30px;
+            background-color: #1a1d24;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .contact-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* === АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ (МЕССЕНДЖЕРЫ) === */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .grid-competencies {
+                grid-template-columns: 1fr; /* Одна колонка на мобильном */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+    <div class="header">
+        <h1>Иван Иванов</h1>
+        <p>Финансовое управление & Стратегический консалтинг</p>
+        <a href="https://t.me/your_telegram_username" class="btn-contact"><i class="fab fa-telegram-plane"></i> Связаться</a>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-star"></i> Ключевые компетенции</h2>
+        <div class="grid-competencies">
+            
+            <div class="comp-card">
+                <div class="comp-card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Масштаб</h3>
+                </div>
+                <p>Руководство ФЭС до 90 человек; сопровождение компаний с выручкой до 12 млрд руб.</p>
+            </div>
+
+            <div class="comp-card">
+                <div class="comp-card-header">
+                    <i class="fas fa-industry"></i>
+                    <h3>Отрасли</h3>
+                </div>
+                <p>Нефтедобыча, FMCG, Логистика, Фарминдустрия, Производство.</p>
+            </div>
+
+            <div class="comp-card">
+                <div class="comp-card-header">
+                    <i class="fas fa-coins"></i>
+                    <h3>Финансы и Налоги</h3>
+                </div>
+                <p>Налоговое планирование, аудит BIG 4, МСФО, 44-ФЗ и 223-ФЗ.</p>
+            </div>
+
+            <div class="comp-card">
+                <div class="comp-card-header">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Инвестиции</h3>
+                </div>
+                <p>Привлечение и реструктуризация кредитов, ВЭД и инвестпроекты.</p>
+            </div>
+
+            <div class="comp-card">
+                <div class="comp-card-header">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Hard Skills</h3>
+                </div>
+                <p>Экспертиза в 1С и инструментах MS Power BI (Pivot/Query).</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Образование и сертификация</h2>
+        <ul class="education-list">
+            
+            <li class="education-item">
+                <i class="fas fa-award"></i>
+                <p>Дипломы ACCA (2021), Дипифр-МСФО.</p>
+            </li>
+
+            <li class="education-item">
+                <i class="fas fa-book-reader"></i>
+                <p>Аттестат налогового консультанта.</p>
+            </li>
+
+            <li class="education-item">
+                <i class="fas fa-university"></i>
+                <p>2 высших образования (<span class="diploma-honor">дипломы с отличием</span>).</p>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="footer">
+        <div class="contact-links">
+            <a href="tel:+79991234567" title="Позвонить"><i class="fas fa-phone"></i></a>
+            <a href="mailto:your.email@example.com" title="Написать Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://t.me/your_telegram_username" title="Telegram"><i class="fab fa-telegram"></i></a>
+            <a href="https://wa.me/79991234567" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        <p>© 2023 | Финансовое управление</p>
+    </div>
+</div>
+
+</body>
+</html>
